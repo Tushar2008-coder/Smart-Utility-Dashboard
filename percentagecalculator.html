@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Percentage Calculator</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    background:#03c609;
+}
+
+.container{
+    background:white;
+    width:320px;
+    padding:25px;
+    border-radius:10px;
+    text-align:center;
+    box-shadow:0 0 10px rgba(0,0,0,0.2);
+}
+
+h2{
+    margin-bottom:15px;
+}
+
+input{
+    width:100%;
+    padding:10px;
+    margin:10px 0;
+    border:1px solid gray;
+    border-radius:5px;
+}
+
+button{
+    width:100%;
+    padding:10px;
+    background:blue;
+    color:white;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:darkblue;
+}
+
+#result{
+    margin-top:15px;
+    font-size:18px;
+    font-weight:bold;
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+    <h2>Percentage Calculator</h2>
+
+    <input type="number" id="obtained" placeholder="Obtained Marks">
+
+    <input type="number" id="total" placeholder="Total Marks">
+
+    <button onclick="calculatePercentage()">Calculate</button>
+
+    <p id="result"></p>
+</div>
+
+<script>
+
+function calculatePercentage(){
+
+    let obtained = Number(document.getElementById("obtained").value);
+    let total = Number(document.getElementById("total").value);
+
+    let percentage = (obtained / total) * 100;
+
+    percentage = percentage.toFixed(2);
+
+    document.getElementById("result").innerHTML =
+    "Percentage: " + percentage + "%";
+
+}
+
+</script>
+
+</body>
+</html>

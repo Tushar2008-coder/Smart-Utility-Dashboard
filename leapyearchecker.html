@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Leap Year Checker</title>
+
+<style>
+*{
+    
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#4facfe;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.container{
+    background:white;
+    padding:25px;
+    border-radius:10px;
+    width:300px;
+    text-align:center;
+    box-shadow:0 0 10px rgba(0,0,0,0.2);
+}
+
+input{
+    width:100%;
+    padding:10px;
+    margin:15px 0;
+}
+
+button{
+    width:100%;
+    padding:10px;
+    background:blue;
+    color:white;
+    border:none;
+    cursor:pointer;
+}
+
+#result{
+    margin-top:15px;
+    font-size:18px;
+    font-weight:bold;
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+    <h2>Leap Year Checker</h2>
+
+    <input type="number" id="year" placeholder="Enter Year">
+
+    <button onclick="checkYear()">Check</button>
+
+    <p id="result"></p>
+</div>
+
+<script>
+
+function checkYear(){
+
+    let year = document.getElementById("year").value;
+
+    if (year % 400 == 0) {
+        document.getElementById("result").innerHTML = "Leap Year";
+    }
+    else {
+        if (year % 100 == 0) {
+            document.getElementById("result").innerHTML = "Not a Leap Year";
+        }
+        else {
+            if (year % 4 == 0) {
+                document.getElementById("result").innerHTML = "Leap Year";
+            }
+            else {
+                document.getElementById("result").innerHTML = "Not a Leap Year";
+            }
+        }
+    }
+
+}
+
+</script>
+
+</body>
+</html>
